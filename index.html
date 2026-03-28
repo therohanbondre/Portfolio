@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rohan Anil Bondre | Portfolio</title>
+  <meta name="description"
+    content="Rohan Anil Bondre — Final-year Computer Engineering student. OS, System Design, Networking, Testing, Databases." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #070A12;
+      --bg1: #0B1022;
+      --text: #EAF0FF;
+      --muted: rgba(234, 240, 255, .72);
+      --muted2: rgba(234, 240, 255, .55);
+      --card: rgba(255, 255, 255, .06);
+      --stroke: rgba(255, 255, 255, .10);
+      --shadow: 0 18px 45px rgba(0, 0, 0, .55);
+      --radius: 18px;
+
+      --accent: #7C3AED;
+      --accent2: #22D3EE;
+      --good: #34D399;
+
+      --navBg: rgba(8, 10, 18, .55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 10% 10%, rgba(124, 58, 237, .30), transparent 55%),
+        radial-gradient(900px 520px at 90% 15%, rgba(34, 211, 238, .22), transparent 52%),
+        radial-gradient(900px 520px at 60% 90%, rgba(124, 58, 237, .15), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      line-height: 1.55;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Interactive Background */
+    #tsparticles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -4;
+      pointer-events: none;
+    }
+
+    .mouseGlow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle, rgba(124, 58, 237, .20) 0%, rgba(34, 211, 238, .14) 28%, transparent 68%);
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: -3;
+      transform: translate(-50%, -50%);
+      transition: transform .08s linear;
+      opacity: .95;
+    }
+
+    .bgNoise {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: .08;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .02) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+      -webkit-mask-image: radial-gradient(circle at center, black 55%, transparent 100%);
+    }
+
+    .wrap {
+      width: min(1120px, 92vw);
+      margin: 0 auto;
+      padding: 22px 0 70px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 60;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: var(--navBg);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: .2px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, .18);
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .navlinks a {
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .navlinks a:hover {
+      border-color: var(--stroke);
+      background: rgba(255, 255, 255, .04);
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .navlinks a.active {
+      color: var(--text);
+      border-color: rgba(124, 58, 237, .35);
+      background: rgba(124, 58, 237, .16);
+    }
+
+    .switcher {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .05);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    section {
+      margin-top: 16px;
+      padding: 22px;
+      scroll-margin-top: 90px;
+    }
+
+    .sectionTitle {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sectionTitle h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -.2px;
+    }
+
+    .sectionTitle span {
+      color: var(--muted2);
+      font-size: 13px;
+    }
+
+    .grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .grid3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .item {
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .04);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      min-height: 140px;
+      backdrop-filter: blur(8px);
+    }
+
+    .item:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, .055);
+    }
+
+    .tag {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .03);
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .tag i {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: inline-block;
+    }
+
+    .item h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .stack {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      color: var(--muted);
+      background: rgba(0, 0, 0, .14);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row {
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .04);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .rowTop {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .rowTop strong {
+      font-size: 15px;
+    }
+
+    .rowTop small {
+      color: var(--muted2);
+      font-weight: 600;
+    }
+
+    .row ul {
+      margin: 10px 0 0 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .06);
+      text-decoration: none;
+    }
+
+    .btn.primary {
+      border-color: rgba(124, 58, 237, .35);
+      background: linear-gradient(135deg, rgba(124, 58, 237, .95), rgba(34, 211, 238, .58));
+      box-shadow: 0 14px 35px rgba(124, 58, 237, .22);
+    }
+
+    .btn.primary:hover {
+      filter: brightness(1.03);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .heroMain {
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shine {
+      position: absolute;
+      inset: -2px;
+      pointer-events: none;
+      filter: blur(12px);
+      opacity: .95;
+      background:
+        radial-gradient(600px 220px at 30% 10%, rgba(34, 211, 238, .20), transparent 60%),
+        radial-gradient(520px 220px at 70% 0%, rgba(124, 58, 237, .22), transparent 60%);
+    }
+
+    .heroMain>* {
+      position: relative;
+    }
+
+    .kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .04);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .kicker b {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 14px 0 6px;
+      font-size: clamp(30px, 4.5vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -.8px;
+    }
+
+    .headline {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 70ch;
+    }
+
+    .pillrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      border: 1px solid var(--stroke);
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .heroSide {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mini {
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .04);
+      border-radius: 14px;
+      padding: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .mini h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .mini p {
+      margin: 0;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    details {
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(0, 0, 0, .10);
+    }
+
+    details>summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    details[open] {
+      background: rgba(255, 255, 255, .04);
+    }
+
+    details p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.75;
+    }
+
+    .docGrid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .docBtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      transition: transform .15s ease, background .15s ease;
+    }
+
+    .docBtn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .06);
+      text-decoration: none;
+    }
+
+    .docBtn small {
+      color: var(--muted2);
+      font-weight: 800;
+    }
+
+    .toTop {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toTop.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    footer {
+      margin-top: 18px;
+      color: var(--muted2);
+      text-align: center;
+      font-size: 13px;
+      padding: 18px 0;
+    }
+
+    body.theme-minimal {
+      --bg0: #F7F8FB;
+      --bg1: #EEF1F7;
+      --text: #0B1220;
+      --muted: rgba(11, 18, 32, .70);
+      --muted2: rgba(11, 18, 32, .55);
+      --card: rgba(255, 255, 255, .95);
+      --stroke: rgba(11, 18, 32, .10);
+      --shadow: 0 18px 45px rgba(11, 18, 32, .12);
+      --navBg: rgba(255, 255, 255, .75);
+      background: linear-gradient(180deg, var(--bg0), var(--bg1));
+    }
+
+    body.theme-minimal .card {
+      background: rgba(255, 255, 255, .88);
+    }
+
+    body.theme-minimal .item,
+    body.theme-minimal .row,
+    body.theme-minimal .mini,
+    body.theme-minimal details {
+      background: rgba(255, 255, 255, .78);
+    }
+
+    body.theme-minimal .chip {
+      background: rgba(11, 18, 32, .04);
+    }
+
+    body.theme-minimal .btn {
+      background: rgba(11, 18, 32, .04);
+    }
+
+    body.theme-minimal .btn.primary {
+      color: #fff;
+    }
+
+    body.theme-minimal .shine {
+      background: radial-gradient(600px 240px at 35% 10%, rgba(124, 58, 237, .18), transparent 60%);
+      opacity: .8;
+    }
+
+    body.theme-minimal .mouseGlow {
+      background: radial-gradient(circle, rgba(124, 58, 237, .10) 0%, rgba(34, 211, 238, .08) 30%, transparent 70%);
+      opacity: .7;
+    }
+
+    body.theme-terminal {
+      --bg0: #050A07;
+      --bg1: #07130D;
+      --text: #E9FFE9;
+      --muted: rgba(233, 255, 233, .70);
+      --muted2: rgba(233, 255, 233, .52);
+      --card: rgba(0, 0, 0, .22);
+      --stroke: rgba(52, 211, 153, .22);
+      --shadow: 0 18px 45px rgba(0, 0, 0, .55);
+      --accent: #34D399;
+      --accent2: #22D3EE;
+      --navBg: rgba(0, 0, 0, .35);
+      background:
+        radial-gradient(900px 520px at 15% 12%, rgba(52, 211, 153, .20), transparent 55%),
+        radial-gradient(900px 520px at 85% 18%, rgba(34, 211, 238, .16), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+    }
+
+    body.theme-terminal .btn.primary {
+      background: linear-gradient(135deg, rgba(52, 211, 153, .95), rgba(34, 211, 238, .55));
+      box-shadow: 0 14px 35px rgba(52, 211, 153, .18);
+    }
+
+    body.theme-terminal .kicker,
+    body.theme-terminal .pill,
+    body.theme-terminal .chip,
+    body.theme-terminal .tag,
+    body.theme-terminal details,
+    body.theme-terminal .docBtn {
+      border-color: rgba(52, 211, 153, .22);
+      background: rgba(0, 0, 0, .25);
+    }
+
+    body.theme-terminal .mouseGlow {
+      background: radial-gradient(circle, rgba(52, 211, 153, .16) 0%, rgba(34, 211, 238, .10) 32%, transparent 72%);
+    }
+
+    @media (max-width: 768px) {
+      .mouseGlow {
+        width: 320px;
+        height: 320px;
+        filter: blur(80px);
+      }
+    }
+  </style>
+</head>
+
+<body class="theme-glow">
+  <div id="tsparticles"></div>
+  <div class="mouseGlow" id="mouseGlow"></div>
+  <div class="bgNoise"></div>
+
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span> Rohan Bondre</div>
+
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#header" class="active">Header</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Internships</a>
+        <a href="#education">Education</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="switcher">
+        <button class="btn" type="button" onclick="setTheme('theme-glow')">Glow</button>
+        <button class="btn" type="button" onclick="setTheme('theme-minimal')">Minimal</button>
+        <button class="btn" type="button" onclick="setTheme('theme-terminal')">Terminal</button>
+      </div>
+    </div>
+
+    <section id="header" class="card" style="padding:0;">
+      <div class="hero">
+        <div class="card heroMain" style="border:none; box-shadow:none;">
+          <div class="shine"></div>
+          <div class="kicker"><b>Final-year</b> Computer Engineering • OS • System Design • Networking</div>
+          <h1>Rohan Anil Bondre</h1>
+
+          <p class="headline">
+            Final-year Computer Engineering student focused on <b>Operating Systems</b>, <b>System Design</b>, and
+            <b>Networking</b>.
+            I enjoy deep system testing, building extensive test cases for stability and reliability, and working with
+            database fundamentals.
+          </p>
+
+          <div class="pillrow">
+            <div class="pill">📍 Pune</div>
+            <div class="pill">✉️ rohanbondre96@gmail.com</div>
+          </div>
+
+          <div class="actions">
+            <a class="btn primary" href="#projects">View Projects</a>
+            <a class="btn" href="https://linkedin.com/in/rohan-bondre1" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a class="btn" href="https://github.com/therohanbondre" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="btn" href="https://leetcode.com/u/RohanBondre/" target="_blank" rel="noreferrer">LeetCode</a>
+            <a class="btn" href="https://drive.google.com/file/d/1eILWqFrozokEvc9RX1SEmdwXrlte8kPu/view?usp=sharing"
+              target="_blank" rel="noreferrer">Resume (PDF)</a>
+          </div>
+        </div>
+
+        <div class="card heroSide" style="border:none; box-shadow:none;">
+          <div class="mini" style="text-align:center;">
+            <img src="rohan.jpg" alt="Rohan Anil Bondre"
+              style="width:190px; height:190px; object-fit:cover; border-radius:999px; border:1px solid var(--stroke);" />
+          </div>
+
+          <div class="mini">
+            <h3>Target roles</h3>
+            <p>SDE Intern · Backend · Networking · Technical Support</p>
+          </div>
+
+          <div class="mini">
+            <h3>Quick navigation</h3>
+            <p>
+              <a href="#skills">Skills</a> ·
+              <a href="#experience">Internships</a> ·
+              <a href="#education">Education</a> ·
+              <a href="#contact">Contact</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="card">
+      <div class="sectionTitle">
+        <h2>About</h2>
+        <span>Story and engineering mindset</span>
+      </div>
+
+      <div class="row">
+        <p style="margin:0; color:var(--muted); font-size:14.6px; line-height:1.75;">
+          Every journey has a starting point, and mine began in a farming family. I grew up in a joint family where
+          daily life revolved around caring for cows, growing vegetables, and selling produce in the local market. Even
+          without formal education, my parents made our education their highest priority. Watching my family work across
+          seasons taught me discipline, patience, and the value of consistent effort.
+          <br><br>
+          I did not use a computer until after 10th standard, but I chose to pursue a Diploma in Information Technology
+          and build my future through learning. Today, I am a final-year Computer Engineering student with a strong
+          interest in <b>Operating Systems</b>, <b>System Design</b>, and <b>Networking</b>. I enjoy testing systems
+          deeply and creating extensive test cases to evaluate <b>strength</b>, <b>stability</b>, and
+          <b>reliability</b>. I am also passionate about <b>databases</b> and the core structures that power modern
+          applications.
+          <br><br>
+          Since my diploma days, I have enjoyed re-engineering applications from fundamentals and improving them with
+          clearer logic and better approaches. I like finding real-world problems and building efficient solutions using
+          the right technologies within time-bound execution, because I believe technology can create meaningful impact.
+          <br><br>
+          Outside academics, I enjoy reading Marathi literature and experimenting with cooking. During vacations, I work
+          on my family farm and explore how modern techniques and smarter practices can improve efficiency and yield.
+          Those roots keep me grounded and push me to improve every day.
+          <br><br>
+          I am actively seeking internship and full-time opportunities as a Software Engineer across core technology
+          domains, and I am especially interested in mission-driven startups solving real-world problems. I am also open
+          to collaborating with people building early-stage ideas who are looking for a committed technical partner.
+          <br><br>
+          Happy to connect—let’s build something impactful together.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="card">
+      <div class="sectionTitle">
+        <h2>Technical Skills</h2>
+        <span>Tools and technologies I work with</span>
+      </div>
+
+      <div class="row">
+        <ul style="margin:0; padding-left:18px; color:var(--muted); font-size:14.2px; line-height:1.8;">
+          <li><b>Programming Languages:</b> Java, Python, JavaScript, React, C, C++, PHP</li>
+          <li><b>Web Development:</b> HTML, CSS, Bootstrap, Express.js, WordPress</li>
+          <li><b>Databases:</b> MySQL, SQL/NoSQL (MongoDB basics), Data Modeling</li>
+          <li><b>Cloud/Tools:</b> AWS (EC2, S3 basics), Git/GitHub, CI/CD, Linux/Shell Scripting</li>
+          <li><b>Computer Science:</b> Data Structures &amp; Algorithms (DSA), OOP, SDLC, Agile/Scrum</li>
+          <li><b>Networking:</b> TCP/IP, DNS, DHCP, VPNs, Firewalls, Routers, Switches</li>
+          <li><b>Visualization:</b> Power BI (Beginner)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="card">
+      <div class="sectionTitle">
+        <h2>Featured Projects</h2>
+        <span>Problem-driven builds with clear stories</span>
+      </div>
+
+      <div class="grid3">
+        <article class="item">
+          <div class="tag"><i></i> Full-Stack • Decision Support</div>
+          <h3>PropVista (Intelligent Property Selection Platform)</h3>
+          <p>Lack of reliable, complete, and data-driven information for making safe real estate decisions.</p>
+
+          <div class="stack">
+            <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span
+              class="chip">MySQL</span><span class="chip">REST APIs</span>
+          </div>
+
+          <ul style="margin:12px 0 0 18px; color:var(--muted); font-size:13.5px; line-height:1.75;">
+            <li>Developed intelligent property selection with smart filtering (budget, location, preferences).</li>
+            <li>Implemented property comparison and evaluation using technical and practical factors.</li>
+            <li>Designed a responsive UI with efficient backend APIs.</li>
+            <li>Built a structured database to manage property data and user interactions.</li>
+          </ul>
+
+          <p style="margin:12px 0 0; color:var(--muted); font-size:13.5px;">
+            <b>Impact:</b> Centralized decision-support information and reduced dependency on incomplete online sources.
+          </p>
+
+          <details style="margin-top:12px;">
+            <summary>Idea / Story</summary>
+            <p>
+              The idea came from a real family experience while planning a plot investment. Most platforms had only
+              basic filters and lacked reliable
+              information beyond price and location. I built the initial version within a week, enhanced it with more
+              features, and pitched it to multiple
+              organizations where it gained interest and sponsorship support.
+            </p>
+          </details>
+        </article>
+
+        <article class="item">
+          <div class="tag"><i></i> Civic Tech</div>
+          <h3>City Grievance Services</h3>
+          <p>Inefficient communication and lack of transparency in resolving public grievances.</p>
+
+          <div class="stack">
+            <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span
+              class="chip">MySQL</span><span class="chip">REST APIs</span>
+          </div>
+
+          <ul style="margin:12px 0 0 18px; color:var(--muted); font-size:13.5px; line-height:1.75;">
+            <li>Built a platform for citizens to register and track complaints online.</li>
+            <li>Implemented real-time status tracking to improve transparency.</li>
+            <li>Designed dashboards for citizens and municipal authorities.</li>
+            <li>Created backend APIs for workflows, updates, and data storage.</li>
+          </ul>
+
+          <p style="margin:12px 0 0; color:var(--muted); font-size:13.5px;">
+            <b>Impact:</b> Simplified complaint filing and helped reduce communication gaps between public and
+            authorities.
+          </p>
+
+          <details style="margin-top:12px;">
+            <summary>Idea / Story</summary>
+            <p>
+              Inspired by friends connected with the PCMC municipality who observed delays and poor communication for
+              citizens. We built a more transparent,
+              efficient, and accessible grievance system to bridge the gap between citizens and municipal authorities.
+            </p>
+          </details>
+        </article>
+
+        <article class="item">
+          <div class="tag"><i></i> FinTech • Dashboards</div>
+          <h3>Stock Analytics Platform</h3>
+          <p>Lack of a centralized and user-friendly platform for analyzing stock market data.</p>
+
+          <div class="stack">
+            <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Express</span><span
+              class="chip">MySQL</span><span class="chip">REST APIs</span>
+          </div>
+
+          <ul style="margin:12px 0 0 18px; color:var(--muted); font-size:13.5px; line-height:1.75;">
+            <li>Displayed real-time stock data and market trends.</li>
+            <li>Built interactive charts and dashboards for analysis.</li>
+            <li>Integrated APIs for live stock prices, indices (like Nifty), and market insights.</li>
+            <li>Developed responsive UI and efficient backend for handling financial data.</li>
+          </ul>
+
+          <p style="margin:12px 0 0; color:var(--muted); font-size:13.5px;">
+            <b>Impact:</b> Improved accessibility of stock insights and strengthened fintech application development
+            experience.
+          </p>
+
+          <details style="margin-top:12px;">
+            <summary>Idea / Story</summary>
+            <p>
+              Developed during my internship at Bluestock Fintech Pvt. Ltd. I noticed users struggle with scattered
+              information and complex interfaces,
+              which motivated me to contribute to a platform that simplifies stock analysis with clear, actionable
+              insights.
+            </p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="card">
+      <div class="sectionTitle">
+        <h2>Internship Experience</h2>
+        <span>Real-world engineering work</span>
+      </div>
+
+      <div class="timeline">
+        <div class="row">
+          <div class="rowTop">
+            <strong>Bluestock Fintech Pvt. Ltd. — Software Development Intern</strong>
+            <small>Jan 2025 – Mar 2025</small>
+          </div>
+
+          <ul>
+            <li>Engineered and optimized SQL-based data pipelines to process and manage stock market data efficiently.
+            </li>
+            <li>Developed scalable REST APIs to power stock analytics dashboards and enable seamless frontend-backend
+              communication.</li>
+            <li>Automated data ingestion workflows by integrating multiple external financial APIs, improving data
+              availability and accuracy.</li>
+            <li>Designed and implemented interactive data visualizations for SIP, Mutual Funds, and Nifty indices using
+              modern JavaScript libraries.</li>
+            <li>Enhanced dashboard performance and usability by optimizing queries and reducing response time.</li>
+            <li>Collaborated in a real-world fintech environment, gaining exposure to scalable system design and
+              production-level workflows.</li>
+          </ul>
+        </div>
+
+        <div class="row">
+          <div class="rowTop">
+            <strong>Softtek Technologies — Full Stack Developer Intern</strong>
+            <small>May 2022 – July 2022</small>
+          </div>
+
+          <ul>
+            <li>Designed and developed responsive web applications using HTML, CSS, JavaScript, and Bootstrap.</li>
+            <li>Built dynamic and user-friendly forms with client-side validations to improve user interaction.</li>
+            <li>Integrated frontend interfaces with MySQL databases using PHP, ensuring efficient data handling.</li>
+            <li>Optimized database queries to improve application performance and reduce load time.</li>
+            <li>Debugged and tested applications to ensure reliability and smooth user experience.</li>
+            <li>Worked in a collaborative development environment using Git for version control and team coordination.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="card">
+      <div class="sectionTitle">
+        <h2>Education</h2>
+        <span>Academic background</span>
+      </div>
+
+      <div class="timeline">
+        <div class="row">
+          <div class="rowTop">
+            <strong>B.E. in Computer Engineering — Indira College of Engineering and Management, Pune (SPPU)</strong>
+            <small>2023 – 2026 (Pursuing)</small>
+          </div>
+          <ul>
+            <li><b>CGPA:</b> 8.71 / 10</li>
+          </ul>
+        </div>
+
+        <div class="row">
+          <div class="rowTop">
+            <strong>Diploma in Information Technology — Pimpri Chinchwad Polytechnic, Pune (MSBTE)</strong>
+            <small>2020 – 2023</small>
+          </div>
+          <ul>
+            <li><b>Percentage:</b> 85.13%</li>
+          </ul>
+        </div>
+
+        <div class="row">
+          <div class="rowTop">
+            <strong>SSC — Sakharwadi Vidyalaya Sakharwadi (Maharashtra State Board)</strong>
+            <small>2019 – 2020</small>
+          </div>
+          <ul>
+            <li><b>Percentage:</b> 85.20%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="certificates" class="card">
+      <div class="sectionTitle">
+        <h2>Certificates</h2>
+        <span>Credential details</span>
+      </div>
+
+      <div class="timeline">
+        <div class="row">
+          <p style="margin:0; color:var(--muted); font-size:14.2px; line-height:1.8;">
+            Certificates will be added soon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="leadership" class="card">
+      <div class="sectionTitle">
+        <h2>Leadership & Activities</h2>
+        <span>Roles, responsibilities, and impact</span>
+      </div>
+
+      <div class="timeline">
+        <div class="row">
+          <div class="rowTop">
+            <strong>Placement Coordinator — Indira College of Engineering and Management</strong>
+            <small>Aug 2024 – Present</small>
+          </div>
+
+          <ul>
+            <li>Coordinated between students, faculty, and companies to streamline placement activities.</li>
+            <li>Managed communication for recruitment drives, including scheduling, announcements, and candidate
+              coordination.</li>
+            <li>Assisted in organizing campus recruitment processes such as aptitude tests, interviews, and technical
+              rounds.</li>
+            <li>Maintained and updated student placement data, ensuring accuracy and accessibility.</li>
+            <li>Guided students on resume preparation, interview readiness, and company-specific requirements.</li>
+            <li>Collaborated with placement teams to improve participation and placement outcomes.</li>
+          </ul>
+        </div>
+
+        <div class="row">
+          <div class="rowTop">
+            <strong>NSS Volunteer — National Service Scheme (NSS), Indira College of Engineering and Management</strong>
+            <small>2022 – Present</small>
+          </div>
+
+          <ul>
+            <li>Participated in social service activities and community development programs.</li>
+            <li>Contributed to cleanliness drives, awareness campaigns, and rural development initiatives.</li>
+            <li>Assisted in organizing NSS events, camps, and volunteer activities.</li>
+            <li>Engaged with local communities to understand real-world societal issues.</li>
+            <li>Promoted social responsibility, teamwork, and leadership among peers.</li>
+          </ul>
+        </div>
+
+        <div class="row">
+          <div class="rowTop">
+            <strong>Scout / Guide Volunteer — The Bharat Scouts and Guides (BSG), Navodaya</strong>
+            <small>2018 – 2020</small>
+          </div>
+
+          <ul>
+            <li>Participated in scouting activities focused on discipline, leadership, and self-reliance.</li>
+            <li>Attended camps, trekking programs, and outdoor training sessions.</li>
+            <li>Engaged in community service and social responsibility initiatives.</li>
+            <li>Followed and practiced Scout Promise and Law in daily activities.</li>
+            <li>Collaborated with teams during group tasks, camps, and events.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests" class="card">
+      <div class="sectionTitle">
+        <h2>Interests</h2>
+        <span>Beyond engineering</span>
+      </div>
+
+      <div class="grid3">
+        <article class="item">
+          <div class="tag"><i></i> Reading</div>
+          <h3>Marathi Literature</h3>
+          <p>I enjoy reading Marathi literature in my free time.</p>
+        </article>
+
+        <article class="item">
+          <div class="tag"><i></i> Cooking</div>
+          <h3>Creative Cooking</h3>
+          <p>I like experimenting with recipes and trying new combinations.</p>
+        </article>
+
+        <article class="item">
+          <div class="tag"><i></i> Farming + Tech</div>
+          <h3>Farm Work & Modern Practices</h3>
+          <p>During vacations, I help on my family farm and explore smarter practices to improve yield and efficiency.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <div class="sectionTitle">
+        <h2>Contact</h2>
+        <span>Let’s connect</span>
+      </div>
+
+      <div class="row">
+        <div class="rowTop">
+          <strong>Open to internships and full-time roles</strong>
+          <small>Pune / Remote</small>
+        </div>
+
+        <ul>
+          <li><b>Email:</b> <a href="mailto:rohanbondre96@gmail.com">rohanbondre96@gmail.com</a></li>
+          <li><b>LinkedIn:</b> <a href="https://linkedin.com/in/rohan-bondre1" target="_blank"
+              rel="noreferrer">linkedin.com/in/rohan-bondre1</a></li>
+          <li><b>GitHub:</b> <a href="https://github.com/therohanbondre" target="_blank"
+              rel="noreferrer">github.com/therohanbondre</a></li>
+          <li><b>LeetCode:</b> <a href="https://leetcode.com/u/RohanBondre/" target="_blank"
+              rel="noreferrer">leetcode.com/u/RohanBondre</a></li>
+          <li><b>Resume:</b> <a
+              href="https://drive.google.com/file/d/1eILWqFrozokEvc9RX1SEmdwXrlte8kPu/view?usp=sharing" target="_blank"
+              rel="noreferrer">View PDF</a></li>
+        </ul>
+
+        <div class="actions" style="margin-top:12px;">
+          <a class="btn primary" href="mailto:rohanbondre96@gmail.com">Email me</a>
+          <a class="btn" href="https://linkedin.com/in/rohan-bondre1" target="_blank" rel="noreferrer">Connect on
+            LinkedIn</a>
+          <a class="btn" href="https://drive.google.com/file/d/1eILWqFrozokEvc9RX1SEmdwXrlte8kPu/view?usp=sharing"
+            target="_blank" rel="noreferrer">Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Rohan Anil Bondre • Built with HTML + CSS
+    </footer>
+
+    <button class="btn toTop" id="toTop" type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+      ↑ Top
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function setTheme(themeClass) {
+      document.body.classList.remove("theme-glow", "theme-minimal", "theme-terminal");
+      document.body.classList.add(themeClass);
+      localStorage.setItem("theme", themeClass);
+      loadParticlesForTheme(themeClass);
+    }
+
+    (function () {
+      const saved = localStorage.getItem("theme");
+      if (saved) {
+        document.body.classList.remove("theme-glow", "theme-minimal", "theme-terminal");
+        document.body.classList.add(saved);
+      }
+    })();
+
+    const navLinks = Array.from(document.querySelectorAll(".navlinks a"));
+    const sections = navLinks
+      .map(a => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    const toTop = document.getElementById("toTop");
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = "#" + entry.target.id;
+          navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === id));
+        }
+      });
+    }, { root: null, rootMargin: "-45% 0px -50% 0px", threshold: 0.01 });
+
+    sections.forEach(sec => io.observe(sec));
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 550) toTop.classList.add("show");
+      else toTop.classList.remove("show");
+    });
+
+    const glow = document.getElementById("mouseGlow");
+    window.addEventListener("mousemove", (e) => {
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    });
+
+    function particleOptions(theme) {
+      if (theme === "theme-minimal") {
+        return {
+          background: { color: "transparent" },
+          fpsLimit: 60,
+          particles: {
+            number: { value: 42, density: { enable: true, area: 900 } },
+            color: { value: ["#7C3AED", "#22D3EE"] },
+            links: {
+              enable: true,
+              distance: 130,
+              color: "#7C3AED",
+              opacity: 0.12,
+              width: 1
+            },
+            move: { enable: true, speed: 0.7, outModes: { default: "bounce" } },
+            opacity: { value: 0.22 },
+            size: { value: { min: 1, max: 2.4 } }
+          },
+          interactivity: {
+            events: {
+              onHover: { enable: true, mode: "grab" },
+              resize: true
+            },
+            modes: {
+              grab: { distance: 140, links: { opacity: 0.28 } }
+            }
+          },
+          detectRetina: true
+        };
+      }
+
+      if (theme === "theme-terminal") {
+        return {
+          background: { color: "transparent" },
+          fpsLimit: 60,
+          particles: {
+            number: { value: 54, density: { enable: true, area: 850 } },
+            color: { value: ["#34D399", "#22D3EE"] },
+            links: {
+              enable: true,
+              distance: 140,
+              color: "#34D399",
+              opacity: 0.18,
+              width: 1
+            },
+            move: { enable: true, speed: 0.9, outModes: { default: "bounce" } },
+            opacity: { value: 0.35 },
+            size: { value: { min: 1, max: 2.2 } }
+          },
+          interactivity: {
+            events: {
+              onHover: { enable: true, mode: "repulse" },
+              resize: true
+            },
+            modes: {
+              repulse: { distance: 110, duration: 0.4 }
+            }
+          },
+          detectRetina: true
+        };
+      }
+
+      return {
+        background: { color: "transparent" },
+        fpsLimit: 60,
+        particles: {
+          number: { value: 62, density: { enable: true, area: 900 } },
+          color: { value: ["#7C3AED", "#22D3EE"] },
+          links: {
+            enable: true,
+            distance: 145,
+            color: "#7C3AED",
+            opacity: 0.22,
+            width: 1
+          },
+          move: { enable: true, speed: 0.85, outModes: { default: "bounce" } },
+          opacity: { value: 0.38 },
+          size: { value: { min: 1, max: 2.6 } }
+        },
+        interactivity: {
+          events: {
+            onHover: { enable: true, mode: "repulse" },
+            resize: true
+          },
+          modes: {
+            repulse: { distance: 120, duration: 0.35 }
+          }
+        },
+        detectRetina: true
+      };
+    }
+
+    async function loadParticlesForTheme(theme) {
+      const existing = window.tsParticles?.dom?.find((item) => item.id === "tsparticles");
+      if (existing) {
+        await existing.destroy();
+      }
+      await tsParticles.load("tsparticles", particleOptions(theme));
+    }
+
+    const currentTheme =
+      document.body.classList.contains("theme-minimal") ? "theme-minimal" :
+        document.body.classList.contains("theme-terminal") ? "theme-terminal" :
+          "theme-glow";
+
+    loadParticlesForTheme(currentTheme);
+  </script>
+</body>
+
+</html>
